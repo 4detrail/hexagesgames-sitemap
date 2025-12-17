@@ -1,1 +1,0 @@
-# hexagesgames-sitemap
