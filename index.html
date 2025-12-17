@@ -4,582 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HEXAGES GAMES - Ana Sayfa</title>
-    
+    <link rel="stylesheet" href="styles.css">
+
     <meta name="google-site-verification" content="Uc4_k4uNqCtwSkQtYOjckdv0tcs9thJEOHGY-jJO74k" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" title="Sitemap">
-    
     <!-- Firebase Scripts -->
     <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-analytics-compat.js"></script>
     
     <style>
-    /* ===== TEMEL TEMA SİSTEMİ ===== */
-    :root {
-        /* Açık Tema Varsayılan Değişkenleri */
-        --clr-background-primary: #ffffff;
-        --clr-background-secondary: #f8f9fa;
-        --clr-background-tertiary: #e9ecef;
-        --clr-text-primary: #111827;
-        --clr-text-secondary: #6b7280;
-        --clr-border: #e5e7eb;
-        --clr-accent: #3b82f6;
-        --clr-accent-secondary: #8b5cf6;
-        --clr-nav-bg: rgba(255, 255, 255, 0.92);
-        --clr-nav-border: rgba(229, 231, 235, 0.8);
-        --clr-hero-overlay: rgba(0, 0, 0, 0.3);
-        --clr-card-bg: #ffffff;
-        --clr-card-shadow: rgba(0, 0, 0, 0.05);
-        --clr-footer-bg: #1f2937;
-        --clr-footer-text: #d1d5db;
-        --clr-modal-bg: rgba(255, 255, 255, 0.95);
-        --clr-modal-border: #e5e7eb;
-        --clr-btn-primary-bg: #3b82f6;
-        --clr-btn-primary-text: #ffffff;
-        --clr-btn-secondary-bg: transparent;
-        --clr-btn-secondary-text: #4b5563;
-        --clr-btn-secondary-border: #d1d5db;
-        --theme-logo: url('hexagesgames.png');
-        --theme-filter: none;
-    }
-
-    /* Koyu Tema Değişkenleri */
-    .theme-dark {
-        --clr-background-primary: #0f172a;
-        --clr-background-secondary: #1e293b;
-        --clr-background-tertiary: #334155;
-        --clr-text-primary: #f8fafc;
-        --clr-text-secondary: #cbd5e1;
-        --clr-border: #475569;
-        --clr-accent: #60a5fa;
-        --clr-accent-secondary: #a78bfa;
-        --clr-nav-bg: rgba(15, 23, 42, 0.95);
-        --clr-nav-border: rgba(71, 85, 105, 0.6);
-        --clr-hero-overlay: rgba(0, 0, 0, 0.7);
-        --clr-card-bg: #1e293b;
-        --clr-card-shadow: rgba(0, 0, 0, 0.25);
-        --clr-footer-bg: #0f172a;
-        --clr-footer-text: #94a3b8;
-        --clr-modal-bg: rgba(15, 23, 42, 0.98);
-        --clr-modal-border: #475569;
-        --clr-btn-primary-bg: #2563eb;
-        --clr-btn-primary-text: #ffffff;
-        --clr-btn-secondary-bg: transparent;
-        --clr-btn-secondary-text: #cbd5e1;
-        --clr-btn-secondary-border: #475569;
-        --theme-logo: url('hexagesgameslogo.png');
-        --theme-filter: brightness(0) invert(1);
-    }
-
-    /* Sistem Tema Tercihine Göre Otomatik */
-    @media (prefers-color-scheme: dark) {
-        :root:not(.theme-light) {
-            --clr-background-primary: #0f172a;
-            --clr-background-secondary: #1e293b;
-            --clr-background-tertiary: #334155;
-            --clr-text-primary: #f8fafc;
-            --clr-text-secondary: #cbd5e1;
-            --clr-border: #475569;
-            --clr-accent: #60a5fa;
-            --clr-accent-secondary: #a78bfa;
-            --clr-nav-bg: rgba(15, 23, 42, 0.95);
-            --clr-nav-border: rgba(71, 85, 105, 0.6);
-            --clr-hero-overlay: rgba(0, 0, 0, 0.7);
-            --clr-card-bg: #1e293b;
-            --clr-card-shadow: rgba(0, 0, 0, 0.25);
-            --clr-footer-bg: #0f172a;
-            --clr-footer-text: #94a3b8;
-            --clr-modal-bg: rgba(15, 23, 42, 0.98);
-            --clr-modal-border: #475569;
-            --clr-btn-primary-bg: #2563eb;
-            --clr-btn-primary-text: #ffffff;
-            --clr-btn-secondary-bg: transparent;
-            --clr-btn-secondary-text: #cbd5e1;
-            --clr-btn-secondary-border: #475569;
-            --theme-logo: url('hexagesgameslogo.png');
-            --theme-filter: brightness(0) invert(1);
-        }
-    }
-
-    /* ===== TEMEL STILLER ===== */
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        transition: background-color 0.3s ease, border-color 0.3s ease;
-    }
-
-    body {
-        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-        background-color: var(--clr-background-primary);
-        color: var(--clr-text-primary);
-        line-height: 1.6;
-        overflow-x: hidden;
-    }
-
-    .container {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 20px;
-    }
-
-    /* ===== NAVBAR ===== */
-    #navbar {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        background-color: var(--clr-nav-bg);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        border-bottom: 1px solid var(--clr-nav-border);
-        z-index: 1000;
-        transition: all 0.3s ease;
-    }
-
-    #navbar.scrolled {
-        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-    }
-
-    .nav-container {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 20px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        height: 70px;
-    }
-
-    .nav-logo {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        text-decoration: none;
-        font-weight: 700;
-        font-size: 1.5rem;
-        color: var(--clr-text-primary);
-    }
-
-    .nav-logo img {
-        height: 40px;
-        width: auto;
-        filter: var(--theme-filter);
-        transition: filter 0.3s ease;
-    }
-
-    .nav-links {
-        display: flex;
-        align-items: center;
-        gap: 2rem;
-    }
-
-    .nav-link {
-        color: var(--clr-text-secondary);
-        text-decoration: none;
-        font-weight: 500;
-        font-size: 1rem;
-        transition: color 0.3s ease;
-        position: relative;
-        padding: 0.5rem 0;
-    }
-
-    .nav-link:hover {
-        color: var(--clr-text-primary);
-    }
-
-    .nav-link.active {
-        color: var(--clr-accent);
-    }
-
-    .nav-link.active:after {
-        content: '';
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        height: 2px;
-        background: linear-gradient(to right, var(--clr-accent), var(--clr-accent-secondary));
-        border-radius: 2px;
-    }
-
-    /* ===== TEMA GEÇİŞ BUTTONU ===== */
-    .theme-toggle {
-        background: none;
-        border: 1px solid var(--clr-border);
-        border-radius: 50%;
-        width: 40px;
-        height: 40px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        color: var(--clr-text-secondary);
-        transition: all 0.3s ease;
-        margin-left: 1rem;
-    }
-
-    .theme-toggle:hover {
-        color: var(--clr-text-primary);
-        border-color: var(--clr-accent);
-        background-color: var(--clr-background-secondary);
-        transform: rotate(15deg);
-    }
-
-    .theme-toggle i {
-        font-size: 1.2rem;
-    }
-
-    /* ===== HERO SECTION ===== */
-    .hero {
-        position: relative;
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
-        margin-top: 70px;
-    }
-
-    .hero-video {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        z-index: 0;
-    }
-
-    .hero-overlay {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-color: var(--clr-hero-overlay);
-        z-index: 1;
-    }
-
-    .hero-content {
-        position: relative;
-        z-index: 2;
-        text-align: center;
-        max-width: 800px;
-        padding: 2rem;
-    }
-
-    .hero-logo {
-        height: 100px;
-        width: auto;
-        margin-bottom: 1.5rem;
-        filter: var(--theme-filter);
-        transition: filter 0.3s ease;
-    }
-
-    .hero-title {
-        font-size: 3.5rem;
-        font-weight: 800;
-        margin-bottom: 1rem;
-        background: linear-gradient(135deg, var(--clr-accent), var(--clr-accent-secondary));
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-    }
-
-    .hero-subtitle {
-        font-size: 1.5rem;
-        color: var(--clr-text-secondary);
-        margin-bottom: 1.5rem;
-    }
-
-    .hero-description {
-        font-size: 1.1rem;
-        color: var(--clr-text-secondary);
-        margin-bottom: 2.5rem;
-        max-width: 600px;
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-    /* ===== BUTTONLAR ===== */
-    .btn {
-        display: inline-block;
-        padding: 0.875rem 2rem;
-        border-radius: 0.75rem;
-        font-weight: 600;
-        font-size: 1rem;
-        text-decoration: none;
-        transition: all 0.3s ease;
-        cursor: pointer;
-        border: none;
-    }
-
-    .btn-primary {
-        background-color: var(--clr-btn-primary-bg);
-        color: var(--clr-btn-primary-text);
-    }
-
-    .btn-primary:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
-    }
-
-    .btn-secondary {
-        background-color: var(--clr-btn-secondary-bg);
-        color: var(--clr-btn-secondary-text);
-        border: 2px solid var(--clr-btn-secondary-border);
-    }
-
-    .btn-secondary:hover {
-        background-color: var(--clr-background-secondary);
-        transform: translateY(-2px);
-    }
-
-    .hero-buttons {
-        display: flex;
-        gap: 1rem;
-        justify-content: center;
-        flex-wrap: wrap;
-    }
-
-    /* ===== FEATURES SECTION ===== */
-    .features {
-        padding: 5rem 0;
-        background-color: var(--clr-background-secondary);
-    }
-
-    .section-title {
-        font-size: 2.5rem;
-        font-weight: 700;
-        text-align: center;
-        margin-bottom: 3rem;
-        color: var(--clr-text-primary);
-    }
-
-    .features-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 2rem;
-        max-width: 1200px;
-        margin: 0 auto;
-    }
-
-    .feature-card {
-        background-color: var(--clr-card-bg);
-        border-radius: 1rem;
-        padding: 2rem;
-        text-align: center;
-        border: 1px solid var(--clr-border);
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-        box-shadow: 0 4px 20px var(--clr-card-shadow);
-    }
-
-    .feature-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 10px 30px var(--clr-card-shadow);
-    }
-
-    .feature-icon {
-        font-size: 3rem;
-        margin-bottom: 1rem;
-    }
-
-    .feature-card h3 {
-        font-size: 1.5rem;
-        margin-bottom: 1rem;
-        color: var(--clr-text-primary);
-    }
-
-    .feature-card p {
-        color: var(--clr-text-secondary);
-    }
-
-    /* ===== GAMES SECTION ===== */
-    .games-section {
-        padding: 5rem 0;
-        background-color: var(--clr-background-primary);
-    }
-
-    .section-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 3rem;
-    }
-
-    .view-all {
-        color: var(--clr-accent);
-        text-decoration: none;
-        font-weight: 600;
-        transition: color 0.3s ease;
-    }
-
-    .view-all:hover {
-        color: var(--clr-accent-secondary);
-    }
-
-    .games-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 2rem;
-    }
-
-    .game-card {
-        background-color: var(--clr-card-bg);
-        border-radius: 1rem;
-        overflow: hidden;
-        border: 1px solid var(--clr-border);
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-        box-shadow: 0 4px 20px var(--clr-card-shadow);
-    }
-
-    .game-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 15px 35px var(--clr-card-shadow);
-    }
-
-    .game-image {
-        width: 100%;
-        height: 200px;
-        object-fit: cover;
-    }
-
-    .game-content {
-        padding: 1.5rem;
-    }
-
-    .game-title {
-        font-size: 1.5rem;
-        margin-bottom: 0.5rem;
-        color: var(--clr-text-primary);
-    }
-
-    .game-description {
-        color: var(--clr-text-secondary);
-        margin-bottom: 1rem;
-    }
-
-    .game-tags {
-        display: flex;
-        gap: 0.5rem;
-        flex-wrap: wrap;
-    }
-
-    .game-tag {
-        background-color: var(--clr-background-tertiary);
-        color: var(--clr-text-secondary);
-        padding: 0.25rem 0.75rem;
-        border-radius: 1rem;
-        font-size: 0.875rem;
-    }
-
-    /* ===== FOOTER ===== */
-    .footer {
-        background-color: var(--clr-footer-bg);
-        color: var(--clr-footer-text);
-        padding: 3rem 0 2rem;
-    }
-
-    .footer-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 2rem;
-        max-width: 1200px;
-        margin: 0 auto 2rem;
-    }
-
-    .footer-col-wide {
-        grid-column: span 2;
-    }
-
-    .footer-logo {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 1rem;
-        font-weight: 700;
-        font-size: 1.5rem;
-    }
-
-    .footer-logo img {
-        height: 40px;
-        width: auto;
-        filter: brightness(0) invert(1);
-    }
-
-    .footer-description {
-        margin-bottom: 1.5rem;
-        color: var(--clr-footer-text);
-        opacity: 0.8;
-    }
-
-    .social-links {
-        display: flex;
-        gap: 1rem;
-    }
-
-    .social-link {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 40px;
-        height: 40px;
-        background-color: rgba(255, 255, 255, 0.1);
-        border-radius: 50%;
-        color: white;
-        text-decoration: none;
-        transition: background-color 0.3s ease, transform 0.3s ease;
-    }
-
-    .social-link:hover {
-        background-color: rgba(255, 255, 255, 0.2);
-        transform: translateY(-2px);
-    }
-
-    .footer-col h3 {
-        font-size: 1.25rem;
-        margin-bottom: 1rem;
-        color: white;
-    }
-
-    .footer-col ul {
-        list-style: none;
-    }
-
-    .footer-col li {
-        margin-bottom: 0.75rem;
-    }
-
-    .footer-col a {
-        color: var(--clr-footer-text);
-        text-decoration: none;
-        transition: color 0.3s ease;
-        opacity: 0.8;
-    }
-
-    .footer-col a:hover {
-        color: white;
-        opacity: 1;
-    }
-
-    .footer-bottom {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding-top: 2rem;
-        border-top: 1px solid rgba(255, 255, 255, 0.1);
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-    }
-
-    .footer-links {
-        display: flex;
-        gap: 2rem;
-    }
-
-    /* ===== HAMBURGER MENÜ ===== */
+    /* HAMBURGER MENÜ CSS - TÜM SAYFALARDA OLMALI */
     .mobile-menu-btn {
         display: none;
         background: none;
@@ -598,7 +33,7 @@
         display: block;
         width: 24px;
         height: 2px;
-        background-color: var(--clr-text-secondary);
+        background-color: #9ca3af;
         position: relative;
         transition: all 0.3s ease;
     }
@@ -609,7 +44,7 @@
         position: absolute;
         width: 24px;
         height: 2px;
-        background-color: var(--clr-text-secondary);
+        background-color: #9ca3af;
         transition: all 0.3s ease;
         left: 0;
     }
@@ -643,10 +78,10 @@
         top: 100%;
         left: 0;
         right: 0;
-        background-color: var(--clr-nav-bg);
+        background-color: rgba(17, 24, 39, 0.98);
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
-        border-top: 1px solid var(--clr-border);
+        border-top: 1px solid rgba(55, 65, 81, 0.5);
         z-index: 999;
         max-height: 0;
         overflow: hidden;
@@ -663,12 +98,12 @@
     .mobile-link {
         display: block;
         padding: 1.25rem 2rem;
-        color: var(--clr-text-secondary);
+        color: #d1d5db;
         text-decoration: none;
         font-size: 1rem;
         font-weight: 500;
         transition: all 0.3s ease;
-        border-bottom: 1px solid var(--clr-border);
+        border-bottom: 1px solid rgba(55, 65, 81, 0.3);
         position: relative;
         overflow: hidden;
     }
@@ -684,15 +119,15 @@
         top: 0;
         height: 100%;
         width: 4px;
-        background: linear-gradient(to bottom, var(--clr-accent), var(--clr-accent-secondary));
+        background: linear-gradient(to bottom, #3b82f6, #8b5cf6);
         transform: translateX(-100%);
         transition: transform 0.3s ease;
     }
 
     .mobile-link:hover,
     .mobile-link.active {
-        color: var(--clr-text-primary);
-        background-color: var(--clr-background-secondary);
+        color: #fff;
+        background-color: rgba(31, 41, 55, 0.5);
         padding-left: 2.5rem;
     }
 
@@ -701,20 +136,20 @@
         transform: translateX(0);
     }
 
-    /* Mobil profil linki */
+    /* Mobil profil linki - Giriş Yapılmışsa Görünür */
     .mobile-profile-link {
         display: none;
         padding: 1.25rem 2rem;
-        color: var(--clr-text-secondary);
+        color: #d1d5db;
         text-decoration: none;
         font-size: 1rem;
         font-weight: 500;
         transition: all 0.3s ease;
-        border-bottom: 1px solid var(--clr-border);
+        border-bottom: 1px solid rgba(55, 65, 81, 0.3);
         position: relative;
         overflow: hidden;
-        background-color: var(--clr-background-tertiary);
-        border-left: 4px solid var(--clr-accent);
+        background-color: rgba(31, 41, 55, 0.3);
+        border-left: 4px solid #3b82f6;
     }
 
     .mobile-profile-link:before {
@@ -724,15 +159,15 @@
         top: 0;
         height: 100%;
         width: 4px;
-        background: linear-gradient(to bottom, var(--clr-accent), var(--clr-accent-secondary));
+        background: linear-gradient(to bottom, #3b82f6, #8b5cf6);
         transform: translateX(-100%);
         transition: transform 0.3s ease;
     }
 
     .mobile-profile-link:hover,
     .mobile-profile-link.active {
-        color: var(--clr-text-primary);
-        background-color: var(--clr-background-secondary);
+        color: #fff;
+        background-color: rgba(31, 41, 55, 0.5);
         padding-left: 2.5rem;
     }
 
@@ -750,8 +185,8 @@
         font-size: 1rem;
         font-weight: 500;
         transition: all 0.3s ease;
-        border-bottom: 1px solid var(--clr-border);
-        background-color: var(--clr-background-tertiary);
+        border-bottom: 1px solid rgba(55, 65, 81, 0.3);
+        background-color: rgba(31, 41, 55, 0.3);
         border-left: 4px solid #ef4444;
         cursor: pointer;
         text-align: left;
@@ -766,7 +201,37 @@
         padding-left: 2.5rem;
     }
 
-    /* ===== AUTH SİSTEMİ ===== */
+    /* Responsive tasarım */
+    @media (max-width: 768px) {
+        .mobile-menu-btn {
+            display: flex;
+        }
+
+        .nav-links {
+            display: none !important;
+        }
+        
+        /* Navbar yüksekliği mobile uyumlu */
+        .nav-container {
+            min-height: 70px;
+        }
+        
+        /* Mobilde auth butonunu göster */
+        .mobile-auth {
+            display: block !important;
+        }
+        
+        .auth-section {
+            display: none !important;
+        }
+    }
+
+    /* Ekstra güvenlik */
+    body.menu-open {
+        overflow: hidden;
+    }
+    
+    /* FIREBASE AUTH STYLES - YENİ DÜZENLEME */
     .auth-section {
         display: flex;
         align-items: center;
@@ -775,10 +240,10 @@
     }
     
     .auth-btn {
-        background: linear-gradient(135deg, var(--clr-background-secondary), var(--clr-background-primary));
-        border: 1px solid var(--clr-border);
+        background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+        border: 1px solid #374151;
         border-radius: 0.5rem;
-        color: var(--clr-text-secondary);
+        color: #d1d5db;
         padding: 0.5rem 1rem;
         font-size: 0.875rem;
         font-weight: 500;
@@ -790,18 +255,18 @@
     }
     
     .auth-btn:hover {
-        background: linear-gradient(135deg, var(--clr-background-tertiary), var(--clr-background-secondary));
-        color: var(--clr-text-primary);
-        border-color: var(--clr-accent);
+        background: linear-gradient(135deg, #374151 0%, #1f2937 100%);
+        color: #fff;
+        border-color: #4b5563;
         transform: translateY(-2px);
     }
     
-    /* Profil butonu */
+    /* Profil butonu - SADE BUTON */
     .profile-btn {
-        background: linear-gradient(135deg, var(--clr-background-secondary), var(--clr-background-primary));
-        border: 1px solid var(--clr-border);
+        background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+        border: 1px solid #374151;
         border-radius: 0.5rem;
-        color: var(--clr-text-secondary);
+        color: #d1d5db;
         padding: 0.5rem 1rem;
         font-size: 0.875rem;
         font-weight: 500;
@@ -813,9 +278,9 @@
     }
     
     .profile-btn:hover {
-        background: linear-gradient(135deg, var(--clr-background-tertiary), var(--clr-background-secondary));
-        color: var(--clr-text-primary);
-        border-color: var(--clr-accent);
+        background: linear-gradient(135deg, #374151 0%, #1f2937 100%);
+        color: #fff;
+        border-color: #4b5563;
         transform: translateY(-2px);
     }
     
@@ -839,8 +304,8 @@
     }
     
     .auth-container {
-        background: var(--clr-modal-bg);
-        border: 1px solid var(--clr-modal-border);
+        background: linear-gradient(135deg, #111827 0%, #000 100%);
+        border: 1px solid #374151;
         border-radius: 1rem;
         padding: 3rem;
         max-width: 400px;
@@ -850,13 +315,13 @@
     }
     
     .auth-container h2 {
-        color: var(--clr-text-primary);
+        color: #fff;
         font-size: 1.5rem;
         margin-bottom: 1rem;
     }
     
     .auth-container p {
-        color: var(--clr-text-secondary);
+        color: #9ca3af;
         margin-bottom: 2rem;
     }
     
@@ -892,7 +357,7 @@
     .auth-close {
         background: none;
         border: none;
-        color: var(--clr-text-secondary);
+        color: #9ca3af;
         font-size: 0.875rem;
         cursor: pointer;
         padding: 0.5rem 1rem;
@@ -900,7 +365,7 @@
     }
     
     .auth-close:hover {
-        color: var(--clr-text-primary);
+        color: #fff;
     }
     
     /* Loading state */
@@ -913,8 +378,8 @@
         display: inline-block;
         width: 20px;
         height: 20px;
-        border: 2px solid var(--clr-text-secondary);
-        border-top-color: var(--clr-accent);
+        border: 2px solid #9ca3af;
+        border-top-color: #3b82f6;
         border-radius: 50%;
         animation: spin 0.8s linear infinite;
     }
@@ -923,13 +388,13 @@
         to { transform: rotate(360deg); }
     }
     
-    /* Dropdown menu */
+    /* Dropdown menu - NAVBAR DIŞINDA GÖSTER */
     .user-dropdown {
         position: fixed;
         top: 70px;
         right: 20px;
-        background: var(--clr-modal-bg);
-        border: 1px solid var(--clr-modal-border);
+        background: linear-gradient(135deg, #111827 0%, #000 100%);
+        border: 1px solid #374151;
         border-radius: 0.5rem;
         min-width: 220px;
         box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
@@ -955,7 +420,7 @@
     
     .dropdown-header {
         padding: 1.25rem 1.5rem;
-        border-bottom: 1px solid var(--clr-border);
+        border-bottom: 1px solid #374151;
         text-align: center;
     }
     
@@ -970,18 +435,18 @@
         width: 48px;
         height: 48px;
         border-radius: 50%;
-        border: 2px solid var(--clr-accent);
+        border: 2px solid #3b82f6;
         object-fit: cover;
     }
     
     .dropdown-user-name {
-        color: var(--clr-text-primary);
+        color: #fff;
         font-size: 1rem;
         font-weight: 600;
     }
     
     .dropdown-user-email {
-        color: var(--clr-text-secondary);
+        color: #9ca3af;
         font-size: 0.75rem;
     }
     
@@ -997,20 +462,20 @@
     }
     
     .stat-value {
-        color: var(--clr-accent);
+        color: #3b82f6;
         font-size: 1.25rem;
         font-weight: 700;
         display: block;
     }
     
     .stat-label {
-        color: var(--clr-text-secondary);
+        color: #9ca3af;
         font-size: 0.75rem;
     }
     
     .dropdown-divider {
         height: 1px;
-        background: var(--clr-border);
+        background: #374151;
         margin: 0.5rem 0;
     }
     
@@ -1019,10 +484,10 @@
         align-items: center;
         gap: 0.75rem;
         padding: 1rem 1.5rem;
-        color: var(--clr-text-secondary);
+        color: #d1d5db;
         text-decoration: none;
         transition: all 0.3s ease;
-        border-bottom: 1px solid var(--clr-border);
+        border-bottom: 1px solid rgba(55, 65, 81, 0.3);
     }
     
     .dropdown-item:last-child {
@@ -1030,14 +495,14 @@
     }
     
     .dropdown-item:hover {
-        background-color: var(--clr-background-secondary);
-        color: var(--clr-text-primary);
+        background-color: rgba(31, 41, 55, 0.5);
+        color: #fff;
         padding-left: 1.75rem;
     }
     
     .dropdown-footer {
         padding: 1rem 1.5rem;
-        border-top: 1px solid var(--clr-border);
+        border-top: 1px solid #374151;
         text-align: center;
     }
     
@@ -1046,119 +511,16 @@
         display: none;
     }
     
-    /* ===== RESPONSIVE ===== */
-    @media (max-width: 768px) {
-        .mobile-menu-btn {
-            display: flex;
-        }
-
-        .nav-links {
-            display: none !important;
-        }
-        
-        .nav-container {
-            min-height: 70px;
-        }
-        
-        .mobile-auth {
-            display: block !important;
-        }
-        
-        .auth-section {
-            display: none !important;
-        }
-        
-        .hero-title {
-            font-size: 2.5rem;
-        }
-        
-        .hero-subtitle {
-            font-size: 1.25rem;
-        }
-        
-        .hero-buttons {
-            flex-direction: column;
-            align-items: center;
-        }
-        
-        .features-grid {
-            grid-template-columns: 1fr;
-        }
-        
-        .games-grid {
-            grid-template-columns: 1fr;
-        }
-        
-        .footer-col-wide {
-            grid-column: span 1;
-        }
-        
-        .footer-bottom {
-            flex-direction: column;
-            gap: 1rem;
-            text-align: center;
-        }
-    }
-
+    /* Desktop için */
     @media (min-width: 769px) {
         .user-dropdown {
             top: 80px;
             right: 20px;
         }
     }
-
-    /* Ekstra güvenlik */
-    body.menu-open {
-        overflow: hidden;
-    }
-    
-    /* Scroll indicator */
-    .scroll-indicator {
-        position: absolute;
-        bottom: 30px;
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 10;
-    }
-    
-    .mouse {
-        width: 30px;
-        height: 50px;
-        border: 2px solid var(--clr-text-secondary);
-        border-radius: 20px;
-        position: relative;
-    }
-    
-    .mouse:before {
-        content: '';
-        position: absolute;
-        top: 10px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 4px;
-        height: 10px;
-        background-color: var(--clr-text-secondary);
-        border-radius: 2px;
-        animation: scroll 2s infinite;
-    }
-    
-    @keyframes scroll {
-        0% { top: 10px; opacity: 1; }
-        100% { top: 30px; opacity: 0; }
-    }
-    </style>
+</style>
 </head>
 <body>
-    <!-- Tema geçiş butonu için SVG ikonları -->
-    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
-        <symbol id="icon-sun" viewBox="0 0 24 24">
-            <path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0-2a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3 11v2h3v-2H3zm15 0v2h3v-2h-3zM5.64 18.36l1.41-1.41 2.12 2.12-1.41 1.41-2.12-2.12zM16.95 7.05l1.41-1.41 2.12 2.12-1.41 1.41-2.12-2.12zM1 12h3v2H1v-2zm19 0h3v2h-3v-2zM7.05 5.64l1.41 1.41-2.12 2.12-1.41-1.41 2.12-2.12zM18.36 16.95l1.41 1.41-2.12 2.12-1.41-1.41 2.12-2.12z"/>
-        </symbol>
-        <symbol id="icon-moon" viewBox="0 0 24 24">
-            <path d="M21.64 13a1 1 0 0 0-1.05-.14 8.05 8.05 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 8.06 8.06 0 0 0 2.58-.41 8.13 8.13 0 0 1-7.66 5.47z"/>
-        </symbol>
-    </svg>
-
     <!-- Auth Modal -->
     <div id="authModal" class="auth-modal">
         <div class="auth-container">
@@ -1174,7 +536,7 @@
         </div>
     </div>
 
-    <!-- User Dropdown Menu -->
+    <!-- User Dropdown Menu - NAVBAR'IN DIŞINDA -->
     <div id="userDropdown" class="user-dropdown">
         <div class="dropdown-header">
             <div class="dropdown-user-info">
@@ -1223,7 +585,6 @@
         </div>
     </div>
 
-    <!-- Navbar -->
     <nav id="navbar">
         <div class="nav-container">
             <a href="index.html" class="nav-logo">
@@ -1237,20 +598,15 @@
                 <a href="news.html" class="nav-link">Haberler</a>
                 <a href="contact.html" class="nav-link">İletişim</a>
                 
-                <!-- Tema geçiş butonu -->
-                <button id="themeToggle" class="theme-toggle" title="Temayı değiştir">
-                    <svg id="themeIcon" width="20" height="20">
-                        <use id="themeIconUse" href="#icon-moon"></use>
-                    </svg>
-                </button>
-                
-                <!-- Auth Section -->
+                <!-- Auth Section - SADE BUTONLAR -->
                 <div class="auth-section">
+                    <!-- Giriş butonu (giriş yapılmamışsa) -->
                     <button id="authBtn" class="auth-btn">
                         <span>👤</span>
                         <span>Giriş Yap</span>
                     </button>
                     
+                    <!-- Profil butonu (giriş yapılmışsa) -->
                     <button id="profileBtn" class="profile-btn" style="display: none;">
                         <span>👤</span>
                         <span id="profileBtnText">Profil</span>
@@ -1261,11 +617,6 @@
             <!-- Mobile Auth -->
             <div class="mobile-auth">
                 <button id="mobileAuthBtn" class="auth-btn">👤</button>
-                <button id="mobileThemeToggle" class="theme-toggle" style="margin-left: 0.5rem;">
-                    <svg width="20" height="20">
-                        <use id="mobileThemeIcon" href="#icon-moon"></use>
-                    </svg>
-                </button>
             </div>
             
             <button class="mobile-menu-btn" id="mobileMenuBtn">
@@ -1279,21 +630,23 @@
             <a href="news.html" class="mobile-link">Haberler</a>
             <a href="contact.html" class="mobile-link">İletişim</a>
             
+            <!-- Mobil profil linki - Giriş yapılmışsa görünür -->
             <a href="profile.html" id="mobileProfileLink" class="mobile-profile-link">
                 <span>👤</span> Profilim
             </a>
             
+            <!-- Mobil giriş yap butonu - Giriş yapılmamışsa görünür -->
             <button id="mobileAuthLink" class="mobile-link auth-btn" style="border: none; background: none; width: 100%; text-align: left;">
                 <span>👤</span> Giriş Yap
             </button>
             
+            <!-- Mobil çıkış yap butonu - Giriş yapılmışsa görünür -->
             <button id="mobileLogoutBtn" class="mobile-logout-btn">
                 <span>🚪</span> Çıkış Yap
             </button>
         </div>
     </nav>
 
-    <!-- Hero Section -->
     <section class="hero">
         <video class="hero-video" autoplay loop muted playsinline>
             <source src="https://customer-assets.emergentagent.com/job_golden-hex-games/artifacts/yuep7m61_WhatsApp%20Video%202025-10-02%20saat%2020.17.01_99fbc83e.mp4" type="video/mp4">
@@ -1309,12 +662,15 @@
                 <a href="contact.html" class="btn btn-secondary">Bizimle İletişime Geç</a>
             </div>
         </div>
+        <br>
         <div class="scroll-indicator">
+            <br>
+            <br>
+            <br>
             <div class="mouse"></div>
         </div>
     </section>
 
-    <!-- Features Section -->
     <section class="features">
         <div class="container">
             <h2 class="section-title">Neden HEXAGES GAMES?</h2>
@@ -1343,56 +699,16 @@
         </div>
     </section>
 
-    <!-- Games Section -->
     <section class="games-section">
         <div class="container">
             <div class="section-header">
                 <h2 class="section-title">Öne Çıkan Oyunlar</h2>
                 <a href="games.html" class="view-all">Tümünü Gör →</a>
             </div>
-            <div class="games-grid" id="featuredGames">
-                <!-- Games will be loaded dynamically -->
-                <div class="game-card">
-                    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Game 1" class="game-image">
-                    <div class="game-content">
-                        <h3 class="game-title">Yıldız Savaşçısı</h3>
-                        <p class="game-description">Uzayda epik savaşlar ve keşifler</p>
-                        <div class="game-tags">
-                            <span class="game-tag">Aksiyon</span>
-                            <span class="game-tag">Uzay</span>
-                            <span class="game-tag">RPG</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="game-card">
-                    <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Game 2" class="game-image">
-                    <div class="game-content">
-                        <h3 class="game-title">Orman Gizemi</h3>
-                        <p class="game-description">Doğaüstü olayları çözün</p>
-                        <div class="game-tags">
-                            <span class="game-tag">Macera</span>
-                            <span class="game-tag">Gizem</span>
-                            <span class="game-tag">Bulmaca</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="game-card">
-                    <img src="https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Game 3" class="game-image">
-                    <div class="game-content">
-                        <h3 class="game-title">Futbol Stadyumu</h3>
-                        <p class="game-description">Gerçekçi futbol simülasyonu</p>
-                        <div class="game-tags">
-                            <span class="game-tag">Spor</span>
-                            <span class="game-tag">Simülasyon</span>
-                            <span class="game-tag">Multiplayer</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <div class="games-grid" id="featuredGames"></div>
         </div>
     </section>
 
-    <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
@@ -1437,77 +753,9 @@
         </div>
     </footer>
 
-    <!-- JavaScript -->
+    <!-- FIREBASE AUTH JAVASCRIPT - YENİ DÜZENLENMİŞ -->
     <script>
-    // ===== TEMA SİSTEMİ =====
-    const themeToggle = document.getElementById('themeToggle');
-    const mobileThemeToggle = document.getElementById('mobileThemeToggle');
-    const themeIcon = document.getElementById('themeIconUse');
-    const mobileThemeIcon = document.getElementById('mobileThemeIcon');
-    const body = document.body;
-
-    // Tema kontrolü
-    function getThemePreference() {
-        return localStorage.getItem('theme') || 'auto';
-    }
-
-    function setThemePreference(theme) {
-        localStorage.setItem('theme', theme);
-        applyTheme(theme);
-    }
-
-    function applyTheme(theme) {
-        // Mevcut tema sınıflarını kaldır
-        body.classList.remove('theme-dark', 'theme-light');
-        
-        if (theme === 'dark') {
-            body.classList.add('theme-dark');
-            themeIcon.setAttribute('href', '#icon-sun');
-            mobileThemeIcon.setAttribute('href', '#icon-sun');
-        } else if (theme === 'light') {
-            body.classList.add('theme-light');
-            themeIcon.setAttribute('href', '#icon-moon');
-            mobileThemeIcon.setAttribute('href', '#icon-moon');
-        } else {
-            // Auto mode - sistem tercihini kullan
-            if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-                body.classList.add('theme-dark');
-                themeIcon.setAttribute('href', '#icon-sun');
-                mobileThemeIcon.setAttribute('href', '#icon-sun');
-            } else {
-                body.classList.add('theme-light');
-                themeIcon.setAttribute('href', '#icon-moon');
-                mobileThemeIcon.setAttribute('href', '#icon-moon');
-            }
-        }
-    }
-
-    function toggleTheme() {
-        const currentTheme = getThemePreference();
-        let newTheme;
-        
-        if (currentTheme === 'auto') {
-            // Auto moddayken dark'a geç
-            newTheme = 'dark';
-        } else if (currentTheme === 'dark') {
-            // Dark moddayken light'a geç
-            newTheme = 'light';
-        } else {
-            // Light moddayken auto'ya geç
-            newTheme = 'auto';
-        }
-        
-        setThemePreference(newTheme);
-    }
-
-    // Sistem tema değişikliklerini dinle
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-        if (getThemePreference() === 'auto') {
-            applyTheme('auto');
-        }
-    });
-
-    // ===== FIREBASE AUTH SİSTEMİ =====
+    // Firebase Configuration
     const firebaseConfig = {
         apiKey: "AIzaSyAroBTexiXeaJGYqMiIIM5POdN2JUuigvo",
         authDomain: "hexagesgames-f8fe2.firebaseapp.com",
@@ -1518,7 +766,7 @@
         measurementId: "G-6E33GJ0ZB0"
     };
 
-    // Firebase'i başlat
+    // Initialize Firebase
     firebase.initializeApp(firebaseConfig);
     firebase.analytics();
     const auth = firebase.auth();
@@ -1548,24 +796,31 @@
     // Auth State Listener
     auth.onAuthStateChanged((user) => {
         if (user) {
+            // Kullanıcı giriş yaptı
             updateUserUI(user);
             updateDropdown(user);
             updateMobileMenuUI(user);
+            console.log('✅ Kullanıcı giriş yaptı:', user.displayName || user.email);
         } else {
+            // Kullanıcı çıkış yaptı
             resetUI();
             resetMobileMenuUI();
+            console.log('🚪 Kullanıcı çıkış yaptı');
         }
     });
 
     // Kullanıcı arayüzünü güncelle
     function updateUserUI(user) {
+        // Giriş butonunu gizle, profil butonunu göster
         authBtn.style.display = 'none';
         profileBtn.style.display = 'flex';
         
+        // Profil butonuna kullanıcı adını ekle (kısa)
         const displayName = user.displayName || user.email.split('@')[0];
         const shortName = displayName.length > 8 ? displayName.substring(0, 8) + '...' : displayName;
         profileBtnText.textContent = shortName;
         
+        // Mobil butonları güncelle
         if (mobileAuthBtn) mobileAuthBtn.style.display = 'none';
     }
 
@@ -1573,15 +828,18 @@
     function updateMobileMenuUI(user) {
         const displayName = user.displayName || user.email.split('@')[0];
         
+        // Profil linkini göster
         if (mobileProfileLink) {
             mobileProfileLink.style.display = 'block';
             mobileProfileLink.innerHTML = `<span>👤</span> ${displayName}`;
         }
         
+        // Giriş butonunu gizle
         if (mobileAuthLink) {
             mobileAuthLink.style.display = 'none';
         }
         
+        // Çıkış butonunu göster
         if (mobileLogoutBtn) {
             mobileLogoutBtn.style.display = 'block';
         }
@@ -1589,14 +847,17 @@
 
     // Mobil menü UI'sini sıfırla
     function resetMobileMenuUI() {
+        // Profil linkini gizle
         if (mobileProfileLink) {
             mobileProfileLink.style.display = 'none';
         }
         
+        // Giriş butonunu göster
         if (mobileAuthLink) {
             mobileAuthLink.style.display = 'block';
         }
         
+        // Çıkış butonunu gizle
         if (mobileLogoutBtn) {
             mobileLogoutBtn.style.display = 'none';
         }
@@ -1608,26 +869,32 @@
         const email = user.email || '';
         const photoURL = user.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=3b82f6&color=fff`;
         
+        // Temel bilgiler
         dropdownAvatar.src = photoURL;
         dropdownUserName.textContent = displayName;
         dropdownUserEmail.textContent = email;
         
-        const games = Math.floor(Math.random() * 5) + 1;
-        const hours = Math.floor(Math.random() * 50) + 10;
-        const level = Math.floor(Math.random() * 10) + 1;
+        // İstatistikleri güncelle (örnek veriler)
+        const games = Math.floor(Math.random() * 5) + 1; // 1-5 arası oyun
+        const hours = Math.floor(Math.random() * 50) + 10; // 10-60 arası saat
+        const level = Math.floor(Math.random() * 10) + 1; // 1-10 arası seviye
         
         statGames.textContent = games;
         statHours.textContent = hours;
         statLevel.textContent = level;
     }
 
-    // UI'yi sıfırla
+    // UI'yi sıfırla (çıkış yapınca)
     function resetUI() {
+        // Giriş butonunu göster, profil butonunu gizle
         authBtn.style.display = 'flex';
         profileBtn.style.display = 'none';
         profileBtnText.textContent = 'Profil';
         
+        // Mobil butonları göster
         if (mobileAuthBtn) mobileAuthBtn.style.display = 'flex';
+        
+        // Dropdown'ı kapat
         userDropdown.classList.remove('active');
     }
 
@@ -1651,14 +918,20 @@
     // Google ile giriş
     function signInWithGoogle() {
         const provider = new firebase.auth.GoogleAuthProvider();
-        provider.setCustomParameters({ prompt: 'select_account' });
+        provider.setCustomParameters({
+            prompt: 'select_account'
+        });
         
+        // Loading state
         googleLoginBtn.innerHTML = '<span class="loading-spinner"></span> Giriş yapılıyor...';
         googleLoginBtn.classList.add('loading');
         
         auth.signInWithPopup(provider)
-            .then(() => {
+            .then((result) => {
+                console.log('✅ Google girişi başarılı');
                 closeAuthModal();
+                
+                // Mobil menüyü kapat
                 const mobileMenu = document.getElementById('mobileMenu');
                 const mobileMenuBtn = document.getElementById('mobileMenuBtn');
                 if (mobileMenu) mobileMenu.classList.remove('active');
@@ -1666,10 +939,11 @@
                 document.body.style.overflow = '';
             })
             .catch((error) => {
-                console.error('Google giriş hatası:', error);
+                console.error('❌ Google giriş hatası:', error);
                 alert('Giriş yapılırken bir hata oluştu: ' + error.message);
             })
             .finally(() => {
+                // Reset button
                 googleLoginBtn.innerHTML = '<img src="https://www.google.com/favicon.ico" alt="Google"> Google ile Giriş Yap';
                 googleLoginBtn.classList.remove('loading');
             });
@@ -1679,7 +953,10 @@
     function signOut() {
         auth.signOut()
             .then(() => {
+                console.log('✅ Çıkış yapıldı');
                 userDropdown.classList.remove('active');
+                
+                // Mobil menüyü kapat
                 const mobileMenu = document.getElementById('mobileMenu');
                 const mobileMenuBtn = document.getElementById('mobileMenuBtn');
                 if (mobileMenu) mobileMenu.classList.remove('active');
@@ -1687,7 +964,7 @@
                 document.body.style.overflow = '';
             })
             .catch((error) => {
-                console.error('Çıkış hatası:', error);
+                console.error('❌ Çıkış hatası:', error);
                 alert('Çıkış yapılırken bir hata oluştu');
             });
     }
@@ -1696,6 +973,7 @@
     function mobileSignOut() {
         auth.signOut()
             .then(() => {
+                console.log('✅ Mobil çıkış yapıldı');
                 const mobileMenu = document.getElementById('mobileMenu');
                 const mobileMenuBtn = document.getElementById('mobileMenuBtn');
                 if (mobileMenu) mobileMenu.classList.remove('active');
@@ -1703,71 +981,75 @@
                 document.body.style.overflow = '';
             })
             .catch((error) => {
-                console.error('Mobil çıkış hatası:', error);
+                console.error('❌ Mobil çıkış hatası:', error);
                 alert('Çıkış yapılırken bir hata oluştu');
             });
     }
 
-    // ===== HAMBURGER MENÜ =====
+    // Event Listeners
+    authBtn.addEventListener('click', openAuthModal);
+    profileBtn.addEventListener('click', toggleUserDropdown);
+    
+    if (mobileAuthBtn) mobileAuthBtn.addEventListener('click', openAuthModal);
+    if (mobileAuthLink) mobileAuthLink.addEventListener('click', openAuthModal);
+    
+    if (mobileLogoutBtn) mobileLogoutBtn.addEventListener('click', mobileSignOut);
+    
+    googleLoginBtn.addEventListener('click', signInWithGoogle);
+    authClose.addEventListener('click', closeAuthModal);
+    logoutBtn.addEventListener('click', signOut);
+
+    // Dropdown dışında tıklayınca kapat
+    document.addEventListener('click', (event) => {
+        if (!profileBtn.contains(event.target) && !userDropdown.contains(event.target)) {
+            userDropdown.classList.remove('active');
+        }
+    });
+
+    // Modal dışında tıklayınca kapat
+    authModal.addEventListener('click', (event) => {
+        if (event.target === authModal) {
+            closeAuthModal();
+        }
+    });
+
+    // Escape tuşuyla modal'ı kapat
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            closeAuthModal();
+            userDropdown.classList.remove('active');
+        }
+    });
+
+    console.log('🔥 Firebase Auth sistemi hazır!');
+    </script>
+    
+    <!-- HAMBURGER MENÜ JAVASCRIPT -->
+    <script>
+    // Hamburger menü toggle fonksiyonu
     function toggleMobileMenu() {
+        console.log('Hamburger menüye tıklandı!');
+        
         const mobileMenu = document.getElementById('mobileMenu');
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         
+        // Menüyü aç/kapat
         mobileMenu.classList.toggle('active');
         mobileMenuBtn.classList.toggle('active');
         
+        // Body scroll kontrolü
         if (mobileMenu.classList.contains('active')) {
             document.body.style.overflow = 'hidden';
         } else {
             document.body.style.overflow = '';
         }
     }
-
-    // ===== SAYFA YÜKLENDİĞİNDE =====
+    
+    // Sayfa yüklendiğinde çalışacak kod
     document.addEventListener('DOMContentLoaded', function() {
-        // Tema ayarlarını uygula
-        applyTheme(getThemePreference());
+        console.log('🚀 HEXAGES GAMES yüklendi');
         
-        // Event listener'ları ekle
-        themeToggle.addEventListener('click', toggleTheme);
-        if (mobileThemeToggle) mobileThemeToggle.addEventListener('click', toggleTheme);
-        
-        // Auth event listener'ları
-        authBtn.addEventListener('click', openAuthModal);
-        profileBtn.addEventListener('click', toggleUserDropdown);
-        
-        if (mobileAuthBtn) mobileAuthBtn.addEventListener('click', openAuthModal);
-        if (mobileAuthLink) mobileAuthLink.addEventListener('click', openAuthModal);
-        
-        if (mobileLogoutBtn) mobileLogoutBtn.addEventListener('click', mobileSignOut);
-        
-        googleLoginBtn.addEventListener('click', signInWithGoogle);
-        authClose.addEventListener('click', closeAuthModal);
-        logoutBtn.addEventListener('click', signOut);
-
-        // Dropdown dışında tıklayınca kapat
-        document.addEventListener('click', (event) => {
-            if (!profileBtn.contains(event.target) && !userDropdown.contains(event.target)) {
-                userDropdown.classList.remove('active');
-            }
-        });
-
-        // Modal dışında tıklayınca kapat
-        authModal.addEventListener('click', (event) => {
-            if (event.target === authModal) {
-                closeAuthModal();
-            }
-        });
-
-        // Escape tuşuyla modal'ı kapat
-        document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape') {
-                closeAuthModal();
-                userDropdown.classList.remove('active');
-            }
-        });
-
-        // Hamburger menü
+        // Hamburger butonuna click eventi ekle
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         if (mobileMenuBtn) {
             mobileMenuBtn.addEventListener('click', toggleMobileMenu);
@@ -1785,6 +1067,19 @@
                 document.body.style.overflow = '';
             });
         });
+        
+        // Mobil profil linkine tıklayınca menüyü kapat
+        const mobileProfileLink = document.getElementById('mobileProfileLink');
+        if (mobileProfileLink) {
+            mobileProfileLink.addEventListener('click', () => {
+                const mobileMenu = document.getElementById('mobileMenu');
+                const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+                
+                if (mobileMenu) mobileMenu.classList.remove('active');
+                if (mobileMenuBtn) mobileMenuBtn.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        }
         
         // Pencere boyutu değişince mobil menüyü kapat
         window.addEventListener('resize', function() {
@@ -1808,8 +1103,14 @@
             }
         });
         
-        console.log('🚀 HEXAGES GAMES yüklendi!');
+        console.log('✅ Tüm sistemler hazır!');
     });
+    
+    // Fonksiyonu global scope'a ekle
+    window.toggleMobileMenu = toggleMobileMenu;
     </script>
+    
+    <!-- ESKİ SCRIPT.JS DOSYASI -->
+    <script src="script.js"></script>
 </body>
 </html>
